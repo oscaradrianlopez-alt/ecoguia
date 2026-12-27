@@ -1,0 +1,420 @@
+import type {PracticeSection} from '../types/echo';
+
+export const PRACTICE_SECTIONS: PracticeSection[] = [
+  {
+    id: 'abdominal',
+    orderLabel: '01',
+    title: 'Ecografía Abdominal (Hepatobiliar y Páncreas)',
+    subtitle: 'Exploración sistemática de hígado, vesícula biliar, vía biliar, páncreas y bazo',
+    windowGroup: 'Abdomen y Pelvis',
+    transducer: 'Convexo (Curvilíneo) 2–5 MHz',
+    markerDirection: 'Corte sagital: hacia la cabeza · Corte transversal: hacia la derecha del paciente',
+    patientPosition: 'Decúbito supino (y decúbito lateral izquierdo para vesícula y colédoco); ayuno 6–8 h',
+    svgType: 'abdominal',
+    objective:
+      'Evaluar la ecogenicidad y contornos hepáticos, descartar litiasis o signos de colecistitis en la vesícula, medir el colédoco y revisar el páncreas, bazo y grandes vasos abdominales.',
+    steps: [
+      'Comienza en epigastrio con corte transversal para identificar el lóbulo hepático izquierdo, aorta abdominal y páncreas.',
+      'Desplaza la sonda al hipocondrio derecho en barrido subcostal e intercostal para recorrer todo el parénquima hepático.',
+      'Localiza la vesícula biliar en su eje largo (junto a la cisura interlobar principal); evalúa pared, contenido y signo de Murphy ecográfico.',
+      'Identifica la tríada portal (vena porta, arteria hepática y colédoco) y mide el colédoco de pared interna a pared interna.',
+      'Explora el hipocondrio izquierdo (línea axilar posterior) para visualizar el bazo y descartar líquido libre esplenorrenal.',
+    ],
+    structuresVisible: [
+      'Lóbulos hepáticos (derecho, izquierdo, caudado), venas suprahepáticas y vena porta',
+      'Vesícula biliar (fondo, cuerpo, cuello) y conducto colédoco',
+      'Páncreas (cabeza, cuerpo, cola) por delante de la vena esplénica',
+      'Bazo, aorta abdominal y vena cava inferior (VCI)',
+    ],
+    measurementsObtained: [
+      'Longitud hepática (línea medioclavicular, usualmente < 15–16 cm)',
+      'Pared vesicular en ayuno (normal: < 3 mm)',
+      'Diámetro del colédoco (normal: ≤ 6 mm; +1 mm por década > 60 años)',
+      'Longitud esplénica (normal: < 12–13 cm)',
+    ],
+    commonPitfalls: [
+      'No realizar el estudio en decúbito lateral izquierdo cuando hay sospecha de cálculos móviles pequeños o barro biliar.',
+      'Confundir el grosor de la pared vesicular contraída posprandial con colecistitis aguda.',
+      'Omitir el barrido intercostal derecho y pasar por alto lesiones hepáticas en la cúpula.',
+    ],
+    quiz: {
+      question: '¿Qué hallazgo clásico confirma la presencia de un cálculo biliar dentro de la vesícula?',
+      options: [
+        'Imagen hiperecogénica con sombra acústica posterior que cambia con la posición',
+        'Área anecoica con refuerzo acústico posterior fijo',
+        'Señal Doppler color pulsátil en su interior',
+        'Pared lisa menor a 2 mm sin sombras',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Un lito vesicular es típicamente hiperecogénico, genera una sombra acústica posterior limpia y suele desplazarse con los cambios posturales (diferenciándolo de un pólipo fijo).',
+    },
+  },
+  {
+    id: 'renal',
+    orderLabel: '02',
+    title: 'Ecografía Renal y Vías Urinarias',
+    subtitle: 'Tamaño renal, relación corticomedular, litiasis, hidronefrosis y vejiga',
+    windowGroup: 'Abdomen y Pelvis',
+    transducer: 'Convexo (Curvilíneo) 2–5 MHz',
+    markerDirection: 'Sagital: hacia la cabeza · Transversal: hacia la derecha del paciente',
+    patientPosition: 'Decúbito supino o lateral contralateral (izquierdo para riñón derecho y viceversa)',
+    svgType: 'renal',
+    objective:
+      'Medir la longitud de ambos riñones, valorar la diferenciación corticomedular, detectar quistes, cálculos o dilatación pielocalicial (hidronefrosis) y evaluar la vejiga.',
+    steps: [
+      'Ubica el riñón derecho en la línea axilar media/anterior usando el hígado como ventana acústica.',
+      'Obtén el eje longitudinal máximo de polo superior a polo inferior y mide la longitud renal.',
+      'Realiza un barrido lento de anterior a posterior y un corte transversal a nivel del hilio renal.',
+      'Repite en el riñón izquierdo (generalmente más alto y posterior; usa el bazo como ventana acústica).',
+      'Explora la vejiga en suprapúbico (transversal y sagital) evaluando paredes, volumen, posibles litos y jets ureterales con Doppler color.',
+    ],
+    structuresVisible: [
+      'Corteza renal y pirámides medulares',
+      'Seno renal ecogénico central (pelvis, cálices, grasa y vasos)',
+      'Vejiga urinaria y orificios ureterales',
+    ],
+    measurementsObtained: [
+      'Longitud renal (normal adulto: 9–12 cm; diferencia entre ambos ≤ 1.5–2 cm)',
+      'Espesor cortical / parenquimatoso',
+      'Volumen vesical pre y postmiccional (L × AP × T × 0.52)',
+    ],
+    commonPitfalls: [
+      'Confundir un quiste parapiélico o vasos renales con hidronefrosis (usa Doppler color para descartar vasos).',
+      'Medir el riñón de forma oblicua subestimando su verdadera longitud.',
+      'Valorar vejiga vacía, dificultando detectar lesiones parietales o engrosamiento.',
+    ],
+    quiz: {
+      question: '¿Cómo diferencias rápidamente una hidronefrosis leve de vasos hiliares dilatados en el seno renal?',
+      options: [
+        'Cambiando a modo lineal de 15 MHz',
+        'Aplicando Doppler color: los vasos muestran flujo y la pelvis dilatada no',
+        'Midiendo solo la vejiga postmiccional',
+        'Pidiendo al paciente que beba aire',
+      ],
+      correctIndex: 1,
+      explanation:
+        'El Doppler color distingue de forma inmediata las estructuras vasculares del sistema colector lleno de orina (anecoico sin señal de flujo).',
+    },
+  },
+  {
+    id: 'obstetrica',
+    orderLabel: '03',
+    title: 'Ecografía Obstétrica y Ginecológica',
+    subtitle: 'Útero, endometrio, biometría fetal básica, placenta y líquido amniótico',
+    windowGroup: 'Abdomen y Pelvis',
+    transducer: 'Convexo 2–5 MHz (abdominal) o Endocavitario 5–9 MHz (transvaginal)',
+    markerDirection: 'Sagital: hacia la cabeza/anterior · Transversal: hacia la derecha de la paciente',
+    patientPosition: 'Decúbito supino (vejiga llena para suprapúbica; vejiga vacía para transvaginal)',
+    svgType: 'obstetrica',
+    objective:
+      'Evaluar la anatomía pélvica uterina/ovárica o confirmar vitalidad, ubicación, número de fetos, biometría estándar y características placentarias durante el embarazo.',
+    steps: [
+      'En ginecología o 1.er trimestre precoz, elige vía transvaginal (vejiga vacía) para máxima nitidez de útero, endometrio y anexos.',
+      'Confirma ubicación intrauterina del saco gestacional, presencia de vesícula vitelina, embrión y frecuencia cardiaca con modo M (evitar Doppler pulsado innecesario en embrión precoz).',
+      'En 2.º y 3.er trimestre usa sonda convexa abdominal para evaluar situación, presentación y biometría básica.',
+      'Registra las medidas biométricas estándar: DBP (diámetro biparietal), CC (circunferencia cefálica), CA (abdominal) y LF (longitud femoral).',
+      'Evalúa localización de la placenta respecto al orificio cervical interno y estima el líquido amniótico (bolsillo máximo vertical o ILA).',
+    ],
+    structuresVisible: [
+      'Útero, línea endometrial y ambos ovarios',
+      'Saco gestacional, vesícula vitelina, polo embrionario (1.er trimestre)',
+      'Cabeza fetal (tálamos, cavum septi pellucidi), abdomen (estómago, vena umbilical) y fémur',
+      'Placenta y bolsillos de líquido amniótico',
+    ],
+    measurementsObtained: [
+      'Grosor endometrial (mm) y tamaño uterino/ovárico',
+      'LCC / CRL en 1.er trimestre (estimación más precisa de edad gestacional)',
+      'Biometría fetal: DBP, CC, CA, LF y FCF (110–160 lpm)',
+      'Bolsillo máximo vertical de líquido amniótico (normal: 2–8 cm)',
+    ],
+    commonPitfalls: [
+      'Usar Doppler espectral pulsado prolongado sobre el embrión en el primer trimestre (usa modo M por seguridad térmica).',
+      'Incluir el trocánter mayor al medir la longitud femoral (LF) sobrestimando la edad gestacional.',
+    ],
+    quiz: {
+      question: '¿Qué parámetro es el más preciso para estimar la edad gestacional durante el primer trimestre?',
+      options: [
+        'Longitud cráneo-caudal (LCC / CRL)',
+        'Índice de líquido amniótico (ILA)',
+        'Grosor placentario',
+        'Diámetro de la vejiga materna',
+      ],
+      correctIndex: 0,
+      explanation:
+        'La longitud cráneo-caudal (LCC) entre las semanas 7 y 13 presenta el menor margen de error (±5 días) para datar con precisión el embarazo.',
+    },
+  },
+  {
+    id: 'vascular',
+    orderLabel: '04',
+    title: 'Ecografía Vascular (Carótidas y TVP)',
+    subtitle: 'Compresibilidad venosa, placas ateromatosas y medición Doppler espectral',
+    windowGroup: 'Superficial y Vascular',
+    transducer: 'Lineal de Alta Frecuencia 7–15 MHz',
+    markerDirection: 'Transversal: hacia la derecha del paciente · Sagital: hacia la cabeza',
+    patientPosition: 'Supino (ligera extensión cervical para carótidas; ligera rotación externa para femoral/poplítea)',
+    svgType: 'vascular',
+    objective:
+      'Descartar trombosis venosa profunda (TVP) mediante compresión secuencial y evaluar estenosis arterial o placas en bifurcación carotídea con Doppler color y pulsado.',
+    steps: [
+      'Coloca la sonda lineal en corte transversal y ajusta la profundidad (3–6 cm) para visualizar arteria y vena adyacentes.',
+      'En protocolo TVP (2 o 3 puntos): comprime suavemente la vena femoral común, femoral superficial y poplítea cada 1–2 cm.',
+      'Confirma que la vena colapse totalmente con presión leve (la arteria permanece pulsátil y redondeada).',
+      'En carótidas: barre en transversal desde la base del cuello hasta la bifurcación y evalúa grosor íntima-media y placas.',
+      'Activa Doppler pulsado en eje largo con ángulo de insonación ≤ 60° para medir velocidad pico sistólica (VPS) y telediastólica (VTD).',
+    ],
+    structuresVisible: [
+      'Vena femoral común, unión safeno-femoral y vena poplítea',
+      'Arteria carótida común (ACC), bulbo, carótida interna (ACI) y externa (ACE)',
+      'Pared vascular (complejo íntima-media) y posibles placas',
+    ],
+    measurementsObtained: [
+      'Compresibilidad venosa (completa vs. ausente)',
+      'Velocidad pico sistólica (VPS) en ACI (< 125 cm/s normal)',
+      'Relación VPS ACI / ACC (< 2.0 normal)',
+      'Grosor íntima-media carotídeo (IMT < 0.9 mm)',
+    ],
+    commonPitfalls: [
+      'Realizar mediciones Doppler arteriales con ángulo > 60°: multiplica exponencialmente el error de velocidad.',
+      'Aplicar demasiada presión involuntaria y colapsar la vena yugular o femoral antes de evaluarla.',
+    ],
+    quiz: {
+      question: '¿Cuál es el ángulo Doppler máximo recomendado para obtener velocidades arteriales fiables en carótidas?',
+      options: ['≤ 60°', '90° exacto', '75°–85°', 'No influye el ángulo'],
+      correctIndex: 0,
+      explanation:
+        'Mantener el ángulo entre el haz y la dirección del flujo en ≤ 60° (idealmente 45°–60°) evita errores matemáticos graves al calcular la velocidad con la ecuación Doppler.',
+    },
+  },
+  {
+    id: 'tiroides',
+    orderLabel: '05',
+    title: 'Ecografía de Tiroides y Partes Blandas',
+    subtitle: 'Evaluación glandular, criterios TI-RADS, ganglios y tejidos superficiales',
+    windowGroup: 'Superficial y Vascular',
+    transducer: 'Lineal de Alta Frecuencia 10–15 MHz',
+    markerDirection: 'Transversal: hacia la derecha del paciente · Sagital: hacia la cabeza',
+    patientPosition: 'Decúbito supino con cuello en ligera extensión (almohada bajo los hombros)',
+    svgType: 'tiroides',
+    objective:
+      'Caracterizar el parénquima tiroideo, identificar y clasificar nódulos según riesgo (ACR TI-RADS), valorar cadenas ganglionares cervicales y examinar lesiones superficiales o tendinosas.',
+    steps: [
+      'Inicia en corte transversal en el cuello anterior bajo; ubica la tráquea (centro), ambos lóbulos tiroideos, istmo y paquetes carotídeo-yugulares.',
+      'Mide ancho y espesor anteroposterior de cada lóbulo y del istmo en plano transversal.',
+      'Gira 90° (sagital) para medir la longitud craneocaudal de cada lóbulo.',
+      'Evalúa la ecotextura parenquimatosa (homogénea vs. heterogénea) y vascularización basal con Doppler color.',
+      'Ante cualquier nódulo, documenta los 5 criterios TI-RADS: composición, ecogenicidad, forma, márgenes y focos ecogénicos.',
+    ],
+    structuresVisible: [
+      'Lóbulo tiroideo derecho e izquierdo e istmo central',
+      'Tráquea (sombra acústica anterior), esófago (lateral izquierdo) y músculos pretiroideos',
+      'Arteria carótida común, vena yugular interna y ganglios cervicales',
+    ],
+    measurementsObtained: [
+      'Volumen de cada lóbulo (L × AP × T × 0.52)',
+      'Espesor del istmo (normal: < 4–5 mm)',
+      'Tres diámetros del nódulo mayor y puntuación TI-RADS (TR1–TR5)',
+    ],
+    commonPitfalls: [
+      'Confundir el esófago (normalmente posterior al lóbulo izquierdo) con un nódulo tiroideo; pide al paciente que trague para ver peristaltismo.',
+      'Aplicar demasiada ganancia Doppler generando artefacto de flujo falso dentro de quistes.',
+    ],
+    quiz: {
+      question: 'En ACR TI-RADS, ¿qué característica de forma aumenta la sospecha de malignidad en un nódulo tiroideo?',
+      options: [
+        'Más ancho que alto en corte transversal',
+        'Más alto que ancho en corte transversal',
+        'Forma perfectamente plana paralela al istmo',
+        'Contorno totalmente anecoico con refuerzo posterior',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Un nódulo "más alto que ancho" (crecimiento que cruza planos tisulares normales) suma 3 puntos en la escala ACR TI-RADS por su mayor asociación con malignidad.',
+    },
+  },
+  {
+    id: 'pulmonar',
+    orderLabel: '06',
+    title: 'Ecografía Pulmonar y Protocolo eFAST',
+    subtitle: 'Deslizamiento pleural, líneas A/B, derrame pleural y líquido libre abdominal',
+    windowGroup: 'Tórax y Corazón',
+    transducer: 'Lineal (pleura anterior) + Convexo/Sectorial (bases y abdomen)',
+    markerDirection: 'Sagital entre dos costillas (marca hacia la cabeza)',
+    patientPosition: 'Decúbito supino o semisentado según tolerancia respiratoria',
+    svgType: 'pulmonar',
+    objective:
+      'Descartar neumotórax, edema pulmonar intersticial, consolidación o derrame pleural en segundos, e integrar el barrido eFAST en trauma o urgencias.',
+    steps: [
+      'Coloca la sonda lineal en corte longitudinal en el 2.º–4.º espacio intercostal anterior para ver dos sombras costales y la línea pleural brillante ("signo del murciélago").',
+      'Busca deslizamiento pleural (desplazamiento horizontal sincronizado con la respiración); su presencia descarta neumotórax en ese punto.',
+      'Diferencia patrón normal (líneas A horizontales equidistantes) de síndrome intersticial (≥ 3 líneas B verticales que borran las líneas A).',
+      'Cambia a sonda convexa/sectorial en los recesos posterolaterales para descartar derrame pleural (signo de la columna vertebral).',
+      'Completa eFAST revisando espacio de Morison (hepatorenal), esplenorrenal, pelvis (fondo de saco) y ventana pericárdica subcostal.',
+    ],
+    structuresVisible: [
+      'Sombras acústicas costales y línea pleural hiperecogénica',
+      'Líneas A (reverberación de aire normal) y líneas B (líquido/engrosamiento intersticial)',
+      'Espacio hepatorenal (Morison), esplenorrenal y fondo de saco pélvico',
+    ],
+    measurementsObtained: [
+      'Presencia/ausencia de deslizamiento pleural (signo de la playa vs. código de barras en modo M)',
+      'Número de líneas B por espacio intercostal',
+      'Profundidad máxima de derrame pleural o ascitis',
+    ],
+    commonPitfalls: [
+      'Evaluar neumotórax en el ápex con el paciente sentado en lugar de la zona anterior más elevada en decúbito supino.',
+      'Confundir líneas Z cortas e incompletas con verdaderas líneas B (estas llegan al borde inferior de la pantalla).',
+    ],
+    quiz: {
+      question: 'En ecografía pulmonar en modo M, ¿qué patrón indica un pulmón aireado normal con deslizamiento pleural?',
+      options: [
+        'Signo del código de barras (estratosfera)',
+        'Signo de la playa (mar y arena)',
+        'Sombra acústica posterior densa',
+        'Signo de la D septal',
+      ],
+      correctIndex: 1,
+      explanation:
+        'El signo de la playa muestra líneas paralelas quietas sobre la pleura (tejidos blandos = mar) y aspecto granular debajo por el movimiento pulmonar (arena).',
+    },
+  },
+  {
+    id: 'ecocardiografia',
+    orderLabel: '07',
+    title: 'Ecocardiografía Transtorácica (Vistas Clave)',
+    subtitle: 'Eje corto paraesternal y Apical 4 Cámaras con Doppler color de referencia',
+    windowGroup: 'Tórax y Corazón',
+    transducer: 'Sectorial (Phased Array) 1–5 MHz',
+    markerDirection: 'Marca invertida (derecha de pantalla): PLAX hombro derecho · A4C axila izquierda',
+    patientPosition: 'Decúbito lateral izquierdo pronunciado, brazo izquierdo bajo la cabeza',
+    imageUrl: '/src/assets/images/echo_view_apical_4c_1798393030280.jpg',
+    imageCaption: 'Apical 4 Cámaras (A4C) con Doppler color: ventrículos arriba (LV, RV) y aurículas abajo (LA, RA).',
+    secondaryImageUrl: '/src/assets/images/echo_view_plax_1798393027049.jpg',
+    secondaryImageCaption: 'Eje Corto Paraesternal (PSAX): válvula aórtica central y grandes vasos.',
+    objective:
+      'Obtener vistas cardiacas limpias para estimar la fracción de eyección (FEVI), evaluar el tamaño biventricular, la función diastólica, el pericardio y los flujos valvulares principales.',
+    steps: [
+      'PLAX: 3.º–4.º espacio intercostal izquierdo, marca al hombro derecho (~10 h), para medir VI, TSVI, válvula aórtica y aurícula izquierda.',
+      'PSAX: desde PLAX, rota 90° en sentido horario (marca al hombro izquierdo) para observar cúspides aórticas, válvula mitral y músculos papilares.',
+      'Apical 4 Cámaras (A4C): ubica la sonda en el latido apical (5.º EIC izquierdo) con la marca hacia las 3 h; evita el acortamiento apical.',
+      'Aplica Doppler color sobre mitral y tricúspide, seguido de PW mitral (E/A), TDI (e\') y CW en regurgitación tricuspídea.',
+      'Completa con ventana subcostal para derrame pericárdico y colapso inspiratorio de la vena cava inferior (PAD estimada).',
+    ],
+    structuresVisible: [
+      'Ventrículo izquierdo (LV), ventrículo derecho (RV), aurícula izquierda (LA) y aurícula derecha (RA)',
+      'Válvulas mitral, tricúspide, aórtica (3 cúspides) y pulmonar',
+      'Tabiques interventricular (IVS) e interauricular (IAS)',
+    ],
+    measurementsObtained: [
+      'FEVI por método Simpson biplano (Normal: ≥ 52% H / ≥ 54% M)',
+      'TAPSE en anillo tricuspídeo (Normal: ≥ 17 mm)',
+      'Relación E/A, E/e\' y velocidad máxima de insuficiencia tricuspídea (TR Vmax)',
+    ],
+    commonPitfalls: [
+      'Acortamiento apical (foreshortening) que altera falsamente los volúmenes y la FEVI.',
+      'Usar la convención de marca abdominal en un preset cardiaco e invertir izquierda/derecha.',
+    ],
+    quiz: {
+      question: '¿Qué modalidad Doppler es obligatoria para medir la velocidad pico en una estenosis aórtica severa (> 4 m/s)?',
+      options: ['Doppler Pulsado (PW)', 'Doppler Continuo (CW)', 'Doppler Tisular (TDI)', 'Modo B puro'],
+      correctIndex: 1,
+      explanation:
+        'El Doppler Continuo (CW) no tiene límite de Nyquist (no sufre aliasing), por lo que mide correctamente velocidades elevadas.',
+    },
+  },
+  {
+    id: 'doppler',
+    orderLabel: '08',
+    title: 'Modalidades Doppler y Artefactos Esenciales',
+    subtitle: 'Cuándo elegir Color, Power, PW o CW e interpretar sombras y refuerzos',
+    windowGroup: 'Fundamentos',
+    transducer: 'Cualquier transductor compatible con Doppler',
+    markerDirection: 'Alineación del haz paralela al vaso o flujo (< 60° vascular · < 20° cardíaco)',
+    patientPosition: 'Según la región anatómica explorada',
+    svgType: 'doppler',
+    objective:
+      'Elegir la modalidad Doppler correcta en cada escenario clínico y reconocer los artefactos físicos que ayudan a diagnosticar quistes, cálculos, aire y calcificaciones.',
+    steps: [
+      'Doppler Color: úsalo para orientarte sobre la presencia, dirección y turbulencia de flujo en un área amplia.',
+      'Power Doppler: selecciónalo cuando necesites detectar flujos muy lentos o pequeños (ej. inflamación articular, ovario, tiroides), sin importar la dirección.',
+      'Doppler Pulsado (PW): úsalo para medir velocidades bajas/medias en una ubicación anatómica precisa (TSVI, vena porta, arteria umbilical).',
+      'Doppler Continuo (CW): utilízalo para flujos rápidos (> 2 m/s) evitando el fenómeno de aliasing.',
+      'Confirma siempre todo hallazgo focal analizando su artefacto posterior (sombra acústica vs. refuerzo posterior vs. reverberación).',
+    ],
+    structuresVisible: [
+      'Color: rojo = hacia la sonda · azul = se aleja (no significa arteria vs. vena)',
+      'Power: intensidad de señal para microcirculación lenta',
+      'PW / CW: espectro de velocidad vs. tiempo',
+    ],
+    measurementsObtained: [
+      'Velocidad pico sistólica (VPS), telediastólica (VTD) e índice de resistencia (IR = [VPS−VTD]/VPS)',
+      'Gradientes de presión en flujos rápidos (ΔP = 4V²)',
+    ],
+    commonPitfalls: [
+      'Interpretar color rojo como "arteria" y azul como "vena": el color depende exclusivamente de la dirección del flujo respecto al transductor.',
+      'Aumentar demasiado la ganancia de color creando artefacto de ruido fuera del vaso.',
+    ],
+    quiz: {
+      question: 'En Doppler color, ¿qué significa exactamente el color azul?',
+      options: [
+        'Siempre indica sangre venosa desoxigenada',
+        'El flujo se aleja del transductor',
+        'La estructura es un quiste simple',
+        'Existe obstrucción arterial total',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Según la convención BART (Blue Away, Red Towards), el color azul simplemente indica que la sangre fluye alejándose del transductor, independientemente de si es arteria o vena.',
+    },
+  },
+  {
+    id: 'critico-urgencias',
+    orderLabel: '09',
+    title: 'Ecografía Crítica y de Urgencias (POCUS)',
+    subtitle: 'Protocolos BLUE, FAST, eFAST, RUSH, VExUS, hemodinamia, VD/VI y TEP',
+    windowGroup: 'Crítico y Urgencias',
+    transducer: 'Sectorial (Phased Array), Convexo 2–5 MHz y Lineal 7–15 MHz',
+    markerDirection: 'Torácico/abdominal: hacia la cabeza · Cardíaco: según preset (derecha/izquierda)',
+    patientPosition: 'Decúbito supino (adaptar a cabecera elevada en disnea severa o paciente intubado)',
+    svgType: 'pulmonar',
+    objective:
+      'Integrar a pie de cama la causa de insuficiencia respiratoria aguda (BLUE), trauma (FAST/eFAST), estado de shock (RUSH), congestión venosa sistémica (VExUS) y valoración hemodinámica de VI, VD, TEP y diastología.',
+    steps: [
+      'En disnea aguda (BLUE), explora puntos superiores/inferiores anteriores con sonda lineal o convexa buscando deslizamiento pleural, líneas A/B, punto pulmonar y punto PLAPS posterior.',
+      'En trauma (FAST/eFAST), revisa 4 ventanas clásicas (hepatorrenal/Morrison, esplenorrenal, pelvis y subxifoidea pericárdica) más tórax anterior bilateral y bases pleurales.',
+      'En shock indiferenciado (RUSH), sigue la secuencia Bomba (contractilidad VI, tamaño VD, derrame pericárdico), Tanque (VCI, líquido libre, neumotórax/líneas B) y Tubería (aorta abdominal, TVP proximal).',
+      'En paciente crítico congestivo (VExUS), mide primero la VCI; si es ≥ 2.0 cm, evalúa Doppler pulsado en vena suprahepática, vena porta y venas intrarrenales.',
+      'Para hemodinamia y sospecha de TEP, evalúa relación VD/VI, signo D en PSAX, TAPSE, onda S\' tricuspídea, IVT del TSVI (gasto cardíaco) y relación E/e\'.',
+    ],
+    structuresVisible: [
+      'Espacios hepatorrenal (Morrison), esplenorrenal, rectovesical/Douglas y saco pericárdico',
+      'Línea pleural, líneas A/B, consolidación subpleural y punto pulmonar',
+      'Vena cava inferior, venas suprahepáticas, porta y vasos intrarrenales',
+      'Ventrículo izquierdo, ventrículo derecho, septo interventricular y tracto de salida (TSVI)',
+    ],
+    measurementsObtained: [
+      'VCI máxima y colapsabilidad (> 50% vs. < 50%) / grado VExUS (0–3)',
+      'IVT del TSVI (normal 18–22 cm) y ΔIVT ante reto de volumen (≥ 12% respondedor)',
+      'TAPSE (≥ 17 mm), onda S\' VD (≥ 9.5 cm/s) y relación VD/VI (< 0.6)',
+      'FEVI estimada, MAPSE (≥ 12 mm), PSAP y relación E/e\' (< 8 normal, > 14 elevada)',
+    ],
+    commonPitfalls: [
+      'Calcular el grado VExUS cuando la VCI mide < 2.0 cm (en ese caso corresponde directamente a Grado 0).',
+      'Confundir el índice de pulsatilidad portal fisiológico con congestión severa sin sincronizar el trazado Doppler con el ciclo respiratorio.',
+      'Diagnosticar TEP solo por un TAPSE bajo sin correlacionar con dilatación aguda del VD, signo D o historia clínica de patología pulmonar crónica.',
+    ],
+    quiz: {
+      question: 'En el protocolo VExUS, ¿qué requisito previo en la vena cava inferior (VCI) indica continuar con el Doppler hepático, portal y renal?',
+      options: [
+        'VCI < 1.2 cm con colapso total',
+        'VCI ≥ 2.0 cm dilatada',
+        'VCI no visualizable por gas',
+        'Solo se realiza Doppler si la FEVI es > 60%',
+      ],
+      correctIndex: 1,
+      explanation:
+        'El algoritmo VExUS requiere una VCI pletórica ≥ 2.0 cm para graduar la congestión venosa sistémica mediante los flujos hepático, portal e intrarrenal; si es menor de 2.0 cm, el grado es 0.',
+    },
+  },
+];
