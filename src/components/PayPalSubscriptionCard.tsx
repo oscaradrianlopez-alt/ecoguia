@@ -285,6 +285,9 @@ export const PayPalSubscriptionCard: React.FC<PayPalSubscriptionCardProps> = ({
 
       {!isAlreadySubscribed && (
         <>
+          <p className="text-center text-sm text-slate-700">
+            <span className="text-xl font-bold text-slate-900">$50 MXN</span> / mes · 7 días de prueba gratuita
+          </p>
           {status === 'loading' && (
             <div className="flex items-center justify-center gap-2 py-4 text-xs text-slate-600">
               <Loader2 className="w-4 h-4 animate-spin text-cyan-800" />
@@ -346,8 +349,11 @@ export const PayPalSubscriptionCard: React.FC<PayPalSubscriptionCardProps> = ({
           >
             Suscríbete a EcoGuía
           </h2>
+          <p className="text-3xl font-bold tracking-tight text-slate-900">
+            $50 <span className="text-base font-medium text-slate-600">MXN / mes</span>
+          </p>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-            Las cuentas nuevas incluyen 7 días de prueba gratuita. Al terminar ese periodo, necesitas una suscripción activa gestionada de forma segura por PayPal para continuar usando la aplicación.
+            Las cuentas nuevas incluyen 7 días de prueba gratuita. Al terminar ese periodo, la suscripción es de $50 MXN al mes, gestionada de forma segura por PayPal. Cancela cuando quieras desde tu cuenta de PayPal.
           </p>
           <ul className="pt-1 space-y-1.5 text-sm text-slate-700 list-disc list-inside marker:text-cyan-700">
             <li>Pago recurrente administrado en tu cuenta de PayPal (puedes cancelar cuando quieras).</li>
