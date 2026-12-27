@@ -62,6 +62,7 @@ export default function App() {
   const [editingStudy, setEditingStudy] = useState<EchoStudyRecord | null>(null);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [verificationMsg, setVerificationMsg] = useState<string | null>(null);
+  const [loginNotice, setLoginNotice] = useState<string | null>(null);
 
   const loadStudies = useCallback(async (uid: string) => {
     setStudiesLoading(true);
@@ -155,15 +156,22 @@ export default function App() {
 
   const handleNavClick = (tab: AppTab) => {
     if (!user && (tab === 'nuevo-estudio' || tab === 'historial')) {
+      setLoginNotice(
+        tab === 'nuevo-estudio'
+          ? 'Inicia sesión o crea tu cuenta gratuita para registrar un estudio e interpretarlo con IA. Incluye 7 días de prueba.'
+          : 'Inicia sesión para ver tu historial de estudios guardados.'
+      );
       scrollToAuth();
       return;
     }
+    setLoginNotice(null);
     setActiveTab(tab);
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
   const handleStartStudy = (transducerName?: string) => {
     if (!user) {
+      setLoginNotice('Inicia sesión o crea tu cuenta gratuita para registrar un estudio e interpretarlo con IA. Incluye 7 días de prueba.');
       scrollToAuth();
       return;
     }
@@ -329,6 +337,12 @@ export default function App() {
       </header>
 
       <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:py-10 space-y-12">
+        {loginNotice && !user && (
+          <div role="status" className="bg-cyan-50 border border-cyan-200 rounded-xl p-4 flex items-start justify-between gap-4">
+            <p className="text-sm text-cyan-950">{loginNotice}</p>
+            <button type="button" onClick={() => setLoginNotice(null)} className="text-xs font-medium text-cyan-800 hover:text-cyan-950 shrink-0 cursor-pointer">Entendido</button>
+          </div>
+        )}
         {/* Email verification alert (only when signed in with unverified email) */}
         {user && !user.emailVerified && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
